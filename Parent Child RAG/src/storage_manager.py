@@ -1,6 +1,9 @@
 from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
-from config import VECTOR_DB_PATH, EMBEDDING_MODEL
+try:
+    from .config import VECTOR_DB_PATH, EMBEDDING_MODEL
+except ImportError:
+    from config import VECTOR_DB_PATH, EMBEDDING_MODEL
 from langchain_core.stores import InMemoryStore
 
 class StorageManager:

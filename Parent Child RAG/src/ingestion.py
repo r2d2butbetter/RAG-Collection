@@ -1,9 +1,15 @@
 from uuid import uuid4
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from storage_manager import StorageManager
+try:
+    from .storage_manager import StorageManager
+except ImportError:
+    from storage_manager import StorageManager
 from langchain_classic.retrievers import ParentDocumentRetriever
 from langchain_community.document_loaders import PyPDFLoader
-from config import CHILD_CHUNK_OVERLAP, CHILD_CHUNK_SIZE, DATA_DIR, EMBEDDING_MODEL, DOC_STORE_PATH, PARENT_CHUNK_OVERLAP, PARENT_CHUNK_SIZE, VECTOR_DB_PATH
+try:
+    from .config import CHILD_CHUNK_OVERLAP, CHILD_CHUNK_SIZE, DATA_DIR, EMBEDDING_MODEL, DOC_STORE_PATH, PARENT_CHUNK_OVERLAP, PARENT_CHUNK_SIZE, VECTOR_DB_PATH
+except ImportError:
+    from config import CHILD_CHUNK_OVERLAP, CHILD_CHUNK_SIZE, DATA_DIR, EMBEDDING_MODEL, DOC_STORE_PATH, PARENT_CHUNK_OVERLAP, PARENT_CHUNK_SIZE, VECTOR_DB_PATH
 
 class Ingestion:
     def __init__(self):
